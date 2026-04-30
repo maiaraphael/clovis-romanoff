@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Clovis Romanoff Arquitetura — Projetos residenciais, corporativos e culturais de alto padrão." />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="Clovis Romanoff Arquitetura" />
+  <meta property="og:description" content="Arquitetura de alto padrão. Espaços que definem como vivemos." />
+  <meta property="og:type"        content="website" />
+
+  <title>Clovis Romanoff Arquitetura</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./images/icons/icon-192.png" />
+
+  <!-- Favicon inline SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>CR</text></svg>" />
+
+  <!-- Open Graph Expandido -->
+  <meta property="og:image"       content="./images/og-cover.jpg" />
+  <meta property="og:url"         content="https://clovisromanoff.com.br" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:title"      content="Clovis Romanoff Arquitetura" />
+  <meta name="twitter:description" content="Arquitetura de alto padrão. Espaços que definem como vivemos." />
+
+  <!-- Tailwind CSS compilado -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body class="bg-[#0a0a0a] text-[#f0ebe3] overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PRELOADER
+       Sequência: contador 0→100 + logo reveal + slide up
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="preloader" aria-hidden="true">
+    <div id="preloader-bar"></div>
+
+    <!-- Logo centralizado -->
+    <div id="preloader-logo">
+      <span>Clovis Romanoff</span><br />
+      <span style="font-size: 0.6rem; opacity: 0.5; letter-spacing: 0.6em;">ARQUITETURA</span>
+    </div>
+
+    <!-- Contador numérico -->
+    <span id="preloader-counter">0</span>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CURSOR CUSTOMIZADO
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="cursor-follower" aria-hidden="true"></div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       NAVEGAÇÃO
+       ═══════════════════════════════════════════════════════════════ -->
+  <nav id="nav" aria-label="Navegação principal">
+
+    <!-- Logotipo -->
+    <a href="#hero" class="nav-logo" aria-label="Clovis Romanoff Arquitetura — voltar ao topo">
+      CLOVIS ROMANOFF<span>Arquitetura</span>
+    </a>
+
+    <!-- Botão hamburguer -->
+    <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-overlay">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MENU OVERLAY (tela cheia)
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="menu-overlay" role="dialog" aria-modal="true" aria-label="Menu de navegação" aria-hidden="true">
+
+    <nav class="flex flex-col justify-end h-full pt-32">
+      <a href="#about"      class="menu-link"><span class="menu-link-inner">Sobre</span></a>
+      <a href="#projects"   class="menu-link"><span class="menu-link-inner">Projetos</span></a>
+      <a href="#featured"   class="menu-link"><span class="menu-link-inner">Galeria</span></a>
+      <a href="#philosophy" class="menu-link"><span class="menu-link-inner">Filosofia</span></a>
+      <a href="#contact"    class="menu-link"><span class="menu-link-inner">Contato</span></a>
+    </nav>
+
+    <div class="menu-footer">
+      <span>© 2026 Clovis Romanoff</span>
+      <div style="display:flex; gap: 2rem;">
+        <a href="https://instagram.com" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Instagram</a>
+        <a href="https://linkedin.com"  target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">LinkedIn</a>
+        <a href="mailto:contato@clovisromanoff.com.br" style="color:inherit; text-decoration:none;">Email</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CONTEÚDO PRINCIPAL
+       ═══════════════════════════════════════════════════════════════ -->
+  <main>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         SEÇÃO: HERO
+         ─────────────────────────────────────────────────────────────
+         COMO PERSONALIZAR O HERO:
+         ┌─────────────────────────────────────────────────────────┐
+         │ VÍDEO DE FUNDO (recomendado para máximo impacto):       │
+         │   1. Adicione um vídeo em: public/videos/hero.mp4       │
+         │   2. Descomente a tag <video> abaixo               │
+         │   3. Remova ou comente a div#hero-bg                    │
+         │                                                         │
+         │ IMAGEM DE FUNDO:                                        │
+         │   Edite o background da div#hero-bg no CSS             │
+         │   (arquivo: public/css/input.css, buscar #hero-bg)     │
+         └─────────────────────────────────────────────────────────┘ -->
+    <section id="hero" aria-label="Introdução">
+
+      <!-- Background — substitua pelo vídeo/imagem do seu projeto -->
+      <div id="hero-bg" aria-hidden="true">
+        <!--
+          ╔═══════════════════════════════════════════════════════════╗
+          ║  VÍDEO DE FUNDO (descomente para ativar):                 ║
+          ║                                                           ║
+          ║  <video autoplay muted loop playsinline                   ║
+          ║    class="absolute inset-0 w-full h-full object-cover">   ║
+          ║    <source src="./videos/hero.mp4" type="video/mp4">      ║
+          ║  </video>                                                 ║
+          ║                                                           ║
+          ║  Vídeo recomendado: 1920×1080px, .mp4, ~5-10s loop       ║
+          ╚═══════════════════════════════════════════════════════════╝
+        -->
+      </div>
+
+      <!-- Rótulo superior -->
+      <div class="hero-label" data-reveal>
+        Arquitetura &amp; Design &nbsp;·&nbsp; São Paulo, Brasil
+      </div>
+
+      <!-- Título principal -->
+      <h1 class="hero-title" aria-label="Clovis Romanoff Arquitetura">
+        <span class="line"><span class="line-inner" id="hero-line-1">Clovis</span></span>
+        <span class="line" style="color: var(--crimson);"><span class="line-inner" id="hero-line-2">Romanoff</span></span>
+        <span class="line" style="font-style:italic; color: var(--gold);">
+          <span class="line-inner" id="hero-line-3">Arquitetura</span>
+        </span>
+      </h1>
+
+      <!-- Subtítulo / descrição breve -->
+      <div class="hero-subtitle">
+        <p>
+          Criando espaços excepcionais que transcendem a arquitetura convencional.
+          Cada projeto, uma obra singular.
+        </p>
+        <a href="#projects" class="cta-btn" style="margin-top:0;">
+          Ver projetos <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Indicador de scroll -->
+      <div class="hero-scroll-indicator" aria-hidden="true">
+        <div class="hero-scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+
+    </section><!-- /hero -->
+
+
+    <!-- ─────────────────────────────────────────────────────────────
+         MARQUEE — Ticker de serviços
+         ─────────────────────────────────────────────────────────────
+         Para editar os itens: altere os textos nos .marquee-item abaixo.
+         Duplique os itens para preencher a largura de telas grandes.
+         ─────────────────────────────────────────────────────────────  -->
+    <div id="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <!-- Conjunto 1 -->
+        <div class="marquee-item">Arquitetura Residencial  <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Design de Interiores     <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Arquitetura Corporativa  <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Urbanismo &amp; Paisagismo <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Projetos Culturais       <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Consultoria Técnica      <span class="marquee-dot"></span></div>
+        <!-- Conjunto 2 (espelho para loop contínuo) -->
+        <div class="marquee-item">Arquitetura Residencial  <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Design de Interiores     <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Arquitetura Corporativa  <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Urbanismo &amp; Paisagismo <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Projetos Culturais       <span class="marquee-dot"></span></div>
+        <div class="marquee-item">Consultoria Técnica      <span class="marquee-dot"></span></div>
+      </div>
+    </div><!-- /marquee -->
+
+
+    <!-- ─────────────────────────────────────────────────────────────
+         SEÇÃO: SOBRE
+         ─────────────────────────────────────────────────────────────
+         PERSONALIZAÇÕES:
+         • Edite o texto do .about-body com a bio do arquiteto
+         • Altere os números do .about-stats (anos, projetos, etc.)
+         • Adicione a foto na div.about-img-placeholder (ver CSS)
+         ─────────────────────────────────────────────────────────────  -->
+    <section id="about" aria-labelledby="about-heading">
+
+      <!-- Coluna esquerda: texto -->
+      <div class="about-text-col">
+
+        <div class="about-tag">
+          <span>Sobre o arquiteto</span>
+        </div>
+
+        <h2 id="about-heading" class="about-heading">
+          Criando espaços que<br />
+          <em>definem gerações</em>
+        </h2>
+
+        <!--
+          ╔══════════════════════════════════════════════════════════╗
+          ║  TEXTO DE APRESENTAÇÃO DO ARQUITETO                      ║
+          ║  Substitua o parágrafo abaixo pela bio real:             ║
+          ╚══════════════════════════════════════════════════════════╝
+        -->
+        <p class="about-body">
+          Clovis Romanoff é arquiteto formado pela FAU-USP, com especialização
+          em design de alto padrão em Milão. Com mais de duas décadas de atuação,
+          seu escritório desenvolve projetos residenciais, corporativos e culturais
+          que aliam funcionalidade, estética atemporal e profundo respeito pelo
+          contexto urbano e natural.
+        </p>
+
+        <!--
+          ╔══════════════════════════════════════════════════════════╗
+          ║  ESTATÍSTICAS — Atualize os números abaixo:              ║
+          ╚══════════════════════════════════════════════════════════╝
+        -->
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-number" data-count="25">0</div>
+            <div class="stat-label">Anos de experiência</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-count="120">0</div>
+            <div class="stat-label">Projetos realizados</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-count="18">0</div>
+            <div class="stat-label">Premiações nacionais</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Coluna direita: foto do arquiteto -->
+      <div class="about-img-col">
+        <div class="about-img-wrapper img-reveal">
+          <!--
+            ╔═══════════════════════════════════════════════════════════╗
+            ║  FOTO DO ARQUITETO                                        ║
+            ║                                                           ║
+            ║  Substitua a div.about-img-placeholder por:              ║
+            ║                                                           ║
+            ║  <img                                                     ║
+            ║    src="./images/about/clovis-romanoff.jpg"              ║
+            ║    alt="Clovis Romanoff — Arquiteto"                     ║
+            ║    class="about-img-placeholder w-full h-full object-cover"> ║
+            ║                                                           ║
+            ║  Dimensões recomendadas: 800×1067px (3:4 retrato)        ║
+            ║  Posição focal sugerida: rosto/busto centrado            ║
+            ╚═══════════════════════════════════════════════════════════╝
+          -->
+          <div class="about-img-placeholder"></div>
+        </div>
+        <div class="about-img-tag">Clovis Romanoff · Arquiteto</div>
+      </div>
+
+    </section><!-- /about -->
+
+
+    <!-- ─────────────────────────────────────────────────────────────
+         SEÇÃO: PROJETOS (Scroll Horizontal)
+         ─────────────────────────────────────────────────────────────
+         • GSAP ScrollTrigger faz o scroll horizontal automaticamente
+         • Para alterar a velocidade: ajuste a variável scrollSpeed no main.js
+         • Para adicionar/remover projetos: clone ou remova um .project-card
+         • Cada card tem instruções de imagem nos comentários
+         ─────────────────────────────────────────────────────────────  -->
+    <section id="projects" aria-labelledby="projects-heading" data-cursor-label="Ver">
+
+      <div id="projects-sticky">
+
+        <!-- Cabeçalho fixo da seção -->
+        <div class="projects-header">
+          <div>
+            <span id="projects-heading" class="projects-tag">Projetos Selecionados</span>
+          </div>
+          <span class="projects-counter">
+            <span id="proj-current">01</span> / <span id="proj-total">06</span>
+          </span>
+        </div>
+
+        <!-- Filtro de categorias -->
+        <div class="filter-btns" role="group" aria-label="Filtrar projetos por categoria">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="Residencial">Residencial</button>
+          <button class="filter-btn" data-filter="Corporativo">Corporativo</button>
+          <button class="filter-btn" data-filter="Hospitalidade">Hospitalidade</button>
+          <button class="filter-btn" data-filter="Cultural">Cultural</button>
+          <button class="filter-btn" data-filter="Urbanismo">Urbanismo</button>
+        </div>
+
+        <!-- Track horizontal dos cards -->
+        <div id="projects-track" role="list">
+
+          <!-- ════════════════════════════════════════════════════
+               PROJETO 01
+               ════════════════════════════════════════════════════
+               Categoria: Residencial
+               ──────────────────────────────────────────────────
+               IMAGEM: Substitua a class img-placeholder-1 por uma
+               tag <img> ou adicione background-image inline.
+               
+               Exemplo com <img>:
+               <img src="./images/projects/projeto-01.jpg"
+                    alt="Residência Alto de Pinheiros"
+                    class="w-full h-full object-cover">
+               
+               Exemplo com background inline:
+               style="background-image: url('./images/projects/projeto-01.jpg');
+                      background-size: cover; background-position: center;"
+               
+               Dimensões: 800×1067px (retrato 3:4) — .jpg ou .webp
+               ════════════════════════════════════════════════════ -->
+          <article class="project-card" role="listitem" data-project-index="1">
+            <div class="project-img-wrap">
+              <div class="project-img img-placeholder-1"></div>
+              <div class="project-overlay"></div>
+              <span class="project-category-tag">Residencial</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-num">01</span>
+                <span class="project-year">2023</span>
+              </div>
+              <!-- Nome e localização do projeto — edite aqui -->
+              <h3 class="project-name">Residência Alto de Pinheiros</h3>
+              <p class="project-location">São Paulo, SP</p>
+            </div>
+          </article>
+
+          <!-- ════════════════════════════════════════════════════
+               PROJETO 02
+               ════════════════════════════════════════════════════
+               Categoria: Corporativo
+               ──────────────────────────────────────────────────
+               IMAGEM: Substitua a div.project-img.img-placeholder-2
+               por uma tag <img> ou inline background-image.
+               Arquivo sugerido: public/images/projects/projeto-02.jpg
+               Dimensões: 800×1067px (retrato 3:4)
+               ════════════════════════════════════════════════════ -->
+          <article class="project-card" role="listitem" data-project-index="2">
+            <div class="project-img-wrap">
+              <div class="project-img img-placeholder-2"></div>
+              <div class="project-overlay"></div>
+              <span class="project-category-tag">Corporativo</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-num">02</span>
+                <span class="project-year">2023</span>
+              </div>
+              <h3 class="project-name">Complexo Torre Faria Lima</h3>
+              <p class="project-location">São Paulo, SP</p>
+            </div>
+          </article>
+
+          <!-- ════════════════════════════════════════════════════
+               PROJETO 03
+               ════════════════════════════════════════════════════
+               Categoria: Hospitalidade
+               ──────────────────────────────────────────────────
+               IMAGEM: Arquivo sugerido: projeto-03.jpg
+               Dimensões: 800×1067px (retrato 3:4)
+               ════════════════════════════════════════════════════ -->
+          <article class="project-card" role="listitem" data-project-index="3">
+            <div class="project-img-wrap">
+              <div class="project-img img-placeholder-3"></div>
+              <div class="project-overlay"></div>
+              <span class="project-category-tag">Hospitalidade</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-num">03</span>
+                <span class="project-year">2022</span>
+              </div>
+              <h3 class="project-name">Hotel Boutique Trancoso</h3>
+              <p class="project-location">Trancoso, BA</p>
+            </div>
+          </article>
+
+          <!-- ════════════════════════════════════════════════════
+               PROJETO 04
+               ════════════════════════════════════════════════════
+               Categoria: Cultural
+               ──────────────────────────────────────────────────
+               IMAGEM: Arquivo sugerido: projeto-04.jpg
+               Dimensões: 800×1067px (retrato 3:4)
+               ════════════════════════════════════════════════════ -->
+          <article class="project-card" role="listitem" data-project-index="4">
+            <div class="project-img-wrap">
+              <div class="project-img img-placeholder-4"></div>
+              <div class="project-overlay"></div>
+              <span class="project-category-tag">Cultural</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-num">04</span>
+                <span class="project-year">2022</span>
+              </div>
+              <h3 class="project-name">Centro Cultural Ibirapuera</h3>
+              <p class="project-location">São Paulo, SP</p>
+            </div>
+          </article>
+
+          <!-- ════════════════════════════════════════════════════
+               PROJETO 05
+               ════════════════════════════════════════════════════
+               Categoria: Residencial
+               ──────────────────────────────────────────────────
+               IMAGEM: Arquivo sugerido: projeto-05.jpg
+               Dimensões: 800×1067px (retrato 3:4)
+               ════════════════════════════════════════════════════ -->
+          <article class="project-card" role="listitem" data-project-index="5">
+            <div class="project-img-wrap">
+              <div class="project-img img-placeholder-5"></div>
+              <div class="project-overlay"></div>
+              <span class="project-category-tag">Residencial</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-num">05</span>
+                <span class="project-year">2021</span>
+              </div>
+              <h3 class="project-name">Condomínio Jardins Premium</h3>
+              <p class="project-location">Campinas, SP</p>
+            </div>
+          </article>
+
+          <!-- ════════════════════════════════════════════════════
+               PROJETO 06
+               ════════════════════════════════════════════════════
+               Categoria: Urbanismo
+               ──────────────────────────────────────────────────
+               IMAGEM: Arquivo sugerido: projeto-06.jpg
+               Dimensões: 800×1067px (retrato 3:4)
+               ════════════════════════════════════════════════════ -->
+          <article class="project-card" role="listitem" data-project-index="6">
+            <div class="project-img-wrap">
+              <div class="project-img img-placeholder-6"></div>
+              <div class="project-overlay"></div>
+              <span class="project-category-tag">Urbanismo</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta">
+                <span class="project-num">06</span>
+                <span class="project-year">2020</span>
+              </div>
+              <h3 class="project-name">Masterplan Zona Norte</h3>
+              <p class="project-location">Rio de Janeiro, RJ</p>
+            </div>
+          </article>
+
+        </div><!-- /projects-track -->
+
+      </div><!-- /projects-sticky -->
+
+    </section><!-- /projects -->
+
+
+    <!-- ─────────────────────────────────────────────────────────────
+         SEÇÃO: FILOSOFIA / MANIFESTO
+         ─────────────────────────────────────────────────────────────
+         Edite a .philosophy-quote com a frase/manifesto do arquiteto.
+         A tag <em> aplica cor dourada ao trecho em itálico.
+         ─────────────────────────────────────────────────────────────  -->
+    <section id="philosophy" aria-labelledby="philosophy-heading">
+
+      <div class="philosophy-bg-text" aria-hidden="true">Espaço</div>
+
+      <div class="philosophy-tag">
+        <span id="philosophy-heading">Nossa Filosofia</span>
+      </div>
+
+      <!--
+        ╔═══════════════════════════════════════════════════════════╗
+        ║  CITAÇÃO / MANIFESTO DO ARQUITETO                        ║
+        ║  Substitua o texto abaixo pela frase real do arquiteto.  ║
+        ╚═══════════════════════════════════════════════════════════╝
+      -->
+      <blockquote class="philosophy-quote" cite="Clovis Romanoff">
+        "A arquitetura não é apenas construção.
+        É a criação de espaços que definem
+        <em>como vivemos, sentimos e imaginamos</em>
+        o mundo ao nosso redor."
+      </blockquote>
+
+      <p class="philosophy-author">— Clovis Romanoff</p>
+
+    </section><!-- /philosophy -->
+
+
+    <!-- ─────────────────────────────────────────────────────────────
+         SEÇÃO: PRÊMIOS E RECONHECIMENTOS
+         ─────────────────────────────────────────────────────────────
+         Adicione/remova .award-item conforme os prêmios do arquiteto.
+         ─────────────────────────────────────────────────────────────  -->
+    <section id="awards" aria-labelledby="awards-heading">
+
+      <div class="awards-inner">
+
+        <!-- Coluna esquerda: título -->
+        <div class="awards-left">
+          <div class="awards-tag">Reconhecimentos</div>
+          <h2 id="awards-heading" class="awards-heading reveal-up">
+            Prêmios &amp;<br /><em>Publicações</em>
+          </h2>
+        </div>
+
+        <!-- Coluna direita: lista de prêmios -->
+        <div class="awards-right">
+
+          <!--
+            ╔════════════════════════════════════════════════════════╗
+            ║  PRÊMIOS — edite os campos abaixo com os dados reais: ║
+            ╚════════════════════════════════════════════════════════╝
+          -->
+
+          <div class="award-item reveal-up">
+            <span class="award-year">2023</span>
+            <div class="award-content">
+              <h3 class="award-name">IAB-SP — Melhor Projeto Residencial</h3>
+              <p class="award-project">Residência Alto de Pinheiros</p>
+            </div>
+          </div>
+
+          <div class="award-item reveal-up">
+            <span class="award-year">2022</span>
+            <div class="award-content">
+              <h3 class="award-name">Prêmio ABAV — Melhor Design Hoteleiro</h3>
+              <p class="award-project">Hotel Boutique Trancoso</p>
+            </div>
+          </div>
+
+          <div class="award-item reveal-up">
+            <span class="award-year">2022</span>
+            <div class="award-content">
+              <h3 class="award-name">IAB Nacional — Obras de Uso Público</h3>
+              <p class="award-project">Centro Cultural Ibirapuera</p>
+            </div>
+          </div>
+
+          <div class="award-item reveal-up">
+            <span class="award-year">2021</span>
+            <div class="award-content">
+              <h3 class="award-name">RIBA International Prize — Finalista</h3>
+              <p class="award-project">Condomínio Jardins Premium</p>
+            </div>
+          </div>
+
+          <div class="award-item reveal-up">
+            <span class="award-year">2020</span>
+            <div class="award-content">
+              <h3 class="award-name">Concurso Nacional de Urbanismo — 1º lugar</h3>
+              <p class="award-project">Masterplan Zona Norte, Rio de Janeiro</p>
+            </div>
+          </div>
+
+          <div class="award-item reveal-up">
+            <span class="award-year">2019</span>
+            <div class="award-content">
+              <h3 class="award-name">Archdaily Brasil — Edifício do Ano</h3>
+              <p class="award-project">Publicação em destaque nacional</p>
+            </div>
+          </div>
+
+        </div><!-- /awards-right -->
+      </div><!-- /awards-inner -->
+
+    </section><!-- /awards -->
+
+
+    <!-- ─────────────────────────────────────────────────────────────
+         SEÇÃO: GALERIA EM DESTAQUE
+         ─────────────────────────────────────────────────────────────
+         3 imagens de destaque dispostas em grid editorial.
+         A primeira ocupa largura total (16:7), as demais lado a lado.
+         
+         COMO ADICIONAR IMAGENS:
+         • Substitua cada div.featured-img pela tag <img> correspondente
+         • OU adicione background-image inline na div
+         ─────────────────────────────────────────────────────────────  -->
+    <section id="featured" aria-labelledby="featured-heading" data-cursor-label="Abrir">
+
+      <div class="featured-header">
+        <h2 id="featured-heading" class="featured-heading reveal-up">
+          Em destaque
+        </h2>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:0.65rem; letter-spacing:0.3em; color:var(--muted); text-transform:uppercase;">
+          Projetos recentes
+        </span>
+      </div>
+
+      <div class="featured-grid">
+
+        <!-- ════════════════════════════════════════════════════
+             DESTAQUE 1 — Imagem panorâmica principal
+             ════════════════════════════════════════════════════
+             Dimensões: 1600×700px (proporção 16:7, paisagem)
+             Arquivo: public/images/featured/destaque-1.jpg
+             
+             Substitua a div.featured-img.img-placeholder-1 por:
+             <img src="./images/featured/destaque-1.jpg"
+                  alt="[Nome do Projeto]"
+                  class="featured-img w-full h-full object-cover">
+             ════════════════════════════════════════════════════ -->
+        <div class="featured-item img-reveal">
+          <div class="featured-img img-placeholder-1"></div>
+          <div class="featured-overlay"></div>
+          <div class="featured-caption">
+            <!-- Edite o nome e tipo do projeto -->
+            <h3>Residência Alto de Pinheiros</h3>
+            <p>Residencial · São Paulo, 2023</p>
+          </div>
+        </div>
+
+        <!-- ════════════════════════════════════════════════════
+             DESTAQUE 2 — Imagem secundária esquerda
+             ════════════════════════════════════════════════════
+             Dimensões: 800×600px (proporção 4:3, paisagem)
+             Arquivo: public/images/featured/destaque-2.jpg
+             
+             Substitua a div.featured-img.img-placeholder-3 por:
+             <img src="./images/featured/destaque-2.jpg"
+                  alt="[Nome do Projeto]"
+                  class="featured-img w-full h-full object-cover">
+             ════════════════════════════════════════════════════ -->
+        <div class="featured-item img-reveal">
+          <div class="featured-img img-placeholder-3"></div>
+          <div class="featured-overlay"></div>
+          <div class="featured-caption">
+            <!-- Edite o nome e tipo do projeto -->
+            <h3>Hotel Boutique Trancoso</h3>
+            <p>Hospitalidade · Bahia, 2022</p>
+          </div>
+        </div>
+
+        <!-- ════════════════════════════════════════════════════
+             DESTAQUE 3 — Imagem secundária direita
+             ════════════════════════════════════════════════════
+             Dimensões: 800×600px (proporção 4:3, paisagem)
+             Arquivo: public/images/featured/destaque-3.jpg
+             
+             Substitua a div.featured-img.img-placeholder-5 por:
+             <img src="./images/featured/destaque-3.jpg"
+                  alt="[Nome do Projeto]"
+                  class="featured-img w-full h-full object-cover">
+             ════════════════════════════════════════════════════ -->
+        <div class="featured-item img-reveal">
+          <div class="featured-img img-placeholder-5"></div>
+          <div class="featured-overlay"></div>
+          <div class="featured-caption">
+            <!-- Edite o nome e tipo do projeto -->
+            <h3>Centro Cultural Ibirapuera</h3>
+            <p>Cultural · São Paulo, 2022</p>
+          </div>
+        </div>
+
+      </div><!-- /featured-grid -->
+
+    </section><!-- /featured -->
+
+
+    <!-- ─────────────────────────────────────────────────────────────
+         SEÇÃO: CONTATO / FOOTER
+         ─────────────────────────────────────────────────────────────
+         Edite os dados de contato abaixo com as informações reais.
+         ─────────────────────────────────────────────────────────────  -->
+    <footer id="contact" aria-label="Contato e rodapé">
+
+      <div class="contact-top">
+
+        <!-- Título do contato + formulário -->
+        <div>
+          <h2 class="contact-heading">
+            Vamos<br /><em>conversar</em>
+          </h2>
+
+          <!-- ════════════════════════════════════════════════════
+               FORMULÁRIO DE CONTATO
+               Configurar email de destino: copie .env.example
+               para .env e preencha as credenciais SMTP.
+               ════════════════════════════════════════════════════ -->
+          <form id="contact-form" class="contact-form" novalidate autocomplete="off">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-name" class="form-label">Nome *</label>
+                <input type="text" id="cf-name" name="name"
+                       class="form-input" placeholder="Seu nome completo"
+                       maxlength="100" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="cf-email" class="form-label">Email *</label>
+                <input type="email" id="cf-email" name="email"
+                       class="form-input" placeholder="seu@email.com"
+                       maxlength="150" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-type" class="form-label">Tipo de projeto</label>
+                <select id="cf-type" name="projectType" class="form-input">
+                  <option value="">Selecione...</option>
+                  <option value="Residencial">Residencial</option>
+                  <option value="Corporativo">Corporativo</option>
+                  <option value="Hospitalidade">Hospitalidade</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Urbanismo">Urbanismo</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cf-budget" class="form-label">Orçamento estimado</label>
+                <select id="cf-budget" name="budget" class="form-input">
+                  <option value="">Selecione...</option>
+                  <option value="Até R$500k">Até R$ 500 mil</option>
+                  <option value="R$500k–R$1M">R$ 500 mil – 1 milhão</option>
+                  <option value="R$1M–R$5M">R$ 1 – 5 milhões</option>
+                  <option value="Acima de R$5M">Acima de R$ 5 milhões</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cf-message" class="form-label">Mensagem *</label>
+              <textarea id="cf-message" name="message"
+                        class="form-input form-textarea"
+                        placeholder="Conte-nos sobre seu projeto, localização e prazo..."
+                        rows="4" maxlength="2000" required></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="form-submit" data-magnetic>
+                <span class="form-submit-text">Enviar mensagem</span>
+                <span class="form-submit-arrow">→</span>
+              </button>
+              <div id="form-status" class="form-status" aria-live="polite" role="status"></div>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Dados de contato -->
+        <div class="contact-details">
+
+          <!--
+            ╔════════════════════════════════════════════════════╗
+            ║  DADOS DE CONTATO — substitua pelos dados reais:  ║
+            ╚════════════════════════════════════════════════════╝
+          -->
+
+          <div class="contact-group">
+            <p class="contact-label">Email</p>
+            <a href="mailto:contato@clovisromanoff.com.br" class="contact-value">
+              contato@clovisromanoff.com.br
+            </a>
+          </div>
+
+          <div class="contact-group">
+            <p class="contact-label">Telefone</p>
+            <a href="tel:+5511985970500" class="contact-value">
+              +55 (11) 98597-0500
+            </a>
+          </div>
+
+          <div class="contact-group">
+            <p class="contact-label">Escritório</p>
+            <address class="contact-value" style="font-style:normal;">
+              Alameda dos Aicas, 268<br />
+              Moema · São Paulo, SP
+            </address>
+          </div>
+
+        </div>
+      </div><!-- /contact-top -->
+
+      <!-- Rodapé inferior -->
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © 2026 <span style="color: var(--crimson);">Clovis Romanoff</span> Arquitetura. Todos os direitos reservados.
+        </p>
+        <div class="footer-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://linkedin.com"  target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://pinterest.com" target="_blank" rel="noopener">Pinterest</a>
+        </div>
+      </div>
+
+    </footer><!-- /contact -->
+
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SCRIPTS
+       ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       LIGHTBOX
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria de imagens" aria-hidden="true">
+    <button id="lb-close" aria-label="Fechar galeria">✕</button>
+    <button id="lb-prev"  aria-label="Imagem anterior">‹</button>
+    <button id="lb-next"  aria-label="Próxima imagem">›</button>
+    <div id="lb-img-wrap">
+      <img id="lb-img" src="" alt="" />
+      <div id="lb-placeholder" aria-hidden="true"></div>
+    </div>
+    <div id="lb-caption">
+      <h3 id="lb-title"></h3>
+      <p  id="lb-info"></p>
+    </div>
+    <span id="lb-counter" aria-live="polite"></span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TRANSIÇÃO DE PÁGINA
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="page-transition" aria-hidden="true">
+    <span id="pt-logo">CR</span>
+  </div>
+
+  <!-- Data dos projetos -->
+  <script src="./js/projects-data.js"></script>
+
+  <!-- GSAP Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- GSAP ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis — Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <!-- Animações principais -->
+  <script src="./js/main.js"></script>
+
+</body>
+</html>

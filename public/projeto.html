@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <title>Clovis Romanoff Arquitetura</title>
+</head>
+
+<body class="bg-[#0a0a0a] text-[#f0ebe3] overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TRANSIÇÃO DE PÁGINA — começa visível e sai na carga
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="page-transition" style="transform: translateY(0%)" aria-hidden="true">
+    <span id="pt-logo">CR</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       CURSOR
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="cursor-follower" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       NAVEGAÇÃO
+       ═══════════════════════════════════════════════════════════════ -->
+  <nav id="nav" aria-label="Navegação">
+    <a href="/" class="nav-logo" data-transition aria-label="Voltar ao início">
+      CR<span>Arquitetura</span>
+    </a>
+    <a href="/" class="proj-back-link" data-transition>
+      ← Todos os projetos
+    </a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       HERO DO PROJETO
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="proj-hero" aria-label="Imagem principal do projeto">
+    <!--
+      ╔═══════════════════════════════════════════════════════════╗
+      ║  A imagem de capa (images[0]) é aplicada via JS           ║
+      ║  a partir dos dados em projects-data.js                   ║
+      ╚═══════════════════════════════════════════════════════════╝
+    -->
+    <div id="proj-hero-img" aria-hidden="true"></div>
+    <div id="proj-hero-overlay" aria-hidden="true"></div>
+    <div id="proj-hero-content">
+      <span class="proj-category" id="proj-cat"></span>
+      <h1 id="proj-title" class="proj-title-heading"></h1>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FICHA TÉCNICA
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="proj-info" aria-label="Ficha técnica">
+    <div class="proj-info-grid">
+      <div class="proj-info-item">
+        <span class="proj-info-label">Ano</span>
+        <span id="proj-year"     class="proj-info-value"></span>
+      </div>
+      <div class="proj-info-item">
+        <span class="proj-info-label">Localização</span>
+        <span id="proj-location" class="proj-info-value"></span>
+      </div>
+      <div class="proj-info-item">
+        <span class="proj-info-label">Área</span>
+        <span id="proj-area"     class="proj-info-value"></span>
+      </div>
+      <div class="proj-info-item">
+        <span class="proj-info-label">Programa</span>
+        <span id="proj-program"  class="proj-info-value"></span>
+      </div>
+      <div class="proj-info-item">
+        <span class="proj-info-label">Status</span>
+        <span id="proj-status"   class="proj-info-value"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       DESCRIÇÃO
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="proj-description" aria-label="Descrição do projeto">
+    <div class="proj-desc-layout">
+      <div class="proj-desc-tag">Sobre o projeto</div>
+      <p id="proj-desc-text" class="proj-desc-text"></p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       GALERIA DE IMAGENS
+       ═══════════════════════════════════════════════════════════════ -->
+  <section id="proj-gallery" aria-label="Galeria de imagens">
+    <!--
+      ╔═══════════════════════════════════════════════════════════╗
+      ║  As imagens são injetadas via JS (images[1..N])           ║
+      ║  Coloque as fotos em:                                     ║
+      ║    public/images/projects/[slug]/01.jpg, 02.jpg...       ║
+      ║  e atualize o array images[] em projects-data.js         ║
+      ╚═══════════════════════════════════════════════════════════╝
+    -->
+    <div id="proj-gallery-grid" class="proj-gallery-grid"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PRÊMIOS DO PROJETO (exibido apenas se houver awards[])
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="proj-awards-wrap" style="display:none">
+    <section id="proj-awards" aria-label="Reconhecimentos">
+      <div class="proj-awards-inner">
+        <div class="proj-awards-tag">Reconhecimentos</div>
+        <ul id="proj-awards-list" class="proj-awards-list"></ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PRÓXIMO PROJETO
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="proj-next">
+    <a id="proj-next-link" href="#" data-transition class="proj-next-link">
+      <span class="proj-next-label">Próximo projeto</span>
+      <h2 id="proj-next-name" class="proj-next-name"></h2>
+      <span class="proj-next-arrow">→</span>
+    </a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       RODAPÉ
+       ═══════════════════════════════════════════════════════════════ -->
+  <footer id="proj-footer">
+    <a href="/" data-transition class="proj-footer-back">
+      ← Clovis Romanoff Arquitetura
+    </a>
+    <p class="footer-copy">© 2024 Clovis Romanoff Arquitetura</p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       LIGHTBOX
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria de imagens" aria-hidden="true">
+    <button id="lb-close" aria-label="Fechar">✕</button>
+    <button id="lb-prev"  aria-label="Imagem anterior">‹</button>
+    <button id="lb-next"  aria-label="Próxima imagem">›</button>
+    <div id="lb-img-wrap">
+      <img id="lb-img" src="" alt="" />
+      <div id="lb-placeholder" aria-hidden="true"></div>
+    </div>
+    <div id="lb-caption">
+      <h3 id="lb-title"></h3>
+      <p  id="lb-info"></p>
+    </div>
+    <span id="lb-counter" aria-live="polite"></span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/projects-data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="./js/projeto.js"></script>
+
+</body>
+</html>
